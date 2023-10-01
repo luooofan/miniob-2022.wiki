@@ -118,7 +118,7 @@ request:该选项用于指定调试器连接到正在运行的目标程序的方
 执行 `source .bashrc`命令使修改生效.
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/0924ffdc-eb12-4dec-8060-d7dc4fe8340a)
 
-core文件位于build_debug目录下，要调试core文件，需要先启动observer进程，随后使用命令 `gdb bin/observer core`
+core文件位于build_debug目录下，要调试core文件，使用命令 `gdb bin/observer core`
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/bcc14d40-00ad-4ff3-bb13-b81a1fa86950)
 这样我们就可以使用gdb命令来调试core文件了
 
