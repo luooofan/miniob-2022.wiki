@@ -40,6 +40,40 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
     "version": "2.0.0"
 }`
 
+`{`
+    `"options": {`
+        `"cwd": "${workspaceFolder}/build"`
+    `},`
+    `"tasks": [`
+        `{`
+            `"label": "cmake",`
+            `"command": "cmake",`
+            `"args": [`
+                `"-DDEBUG=ON",`
+                `".."`
+            `]`
+        `},`
+        `{`
+            `"label": "make",`
+            `"command": "make",`
+            `"args": [`
+                `"-j",`
+                `"4"`
+            `]`
+        `},`
+        `{`
+            `"label": "CMake Build",`
+            `"dependsOn": [`
+                `"cmake",`
+                `"make"`
+            `]`
+        `}`
+    `],`
+    `"version": "2.0.0"`
+`}`
+
+
+
 3.在工程目录的.vscode目录下新建launch.json
  将以下内容复制到新创建的tasks.json文件中(如果新创建的文件中有内容，就先全部删除掉)。
 `{
