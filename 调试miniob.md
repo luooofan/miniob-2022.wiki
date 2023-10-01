@@ -1,6 +1,6 @@
 # miniob官方给出了关于调试的文档,可以先浏览一下
 https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
-# 创建task.json文件
+# 创建task.json,launch.json文件
 1.用vscode打开miniob工作目录
 2.在工程目录的.vscode目录下新建tasks.json
   鼠标右键.vscode目录，选择新建文件,命名为tasks.json。
@@ -8,6 +8,8 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/1a7ba3e3-d093-460a-8948-3b35514156b1)
 
  将以下内容复制到新创建的tasks.json文件中(如果新创建的文件中有内容，就先全部删除掉)。
+
+
 `{
     "options": {
         "cwd": "${workspaceFolder}/build"
@@ -40,42 +42,15 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
     "version": "2.0.0"
 }`
 
-`{`
-    `"options": {`
-        `"cwd": "${workspaceFolder}/build"`
-    `},`
-    `"tasks": [`
-        `{`
-            `"label": "cmake",`
-            `"command": "cmake",`
-            `"args": [`
-                `"-DDEBUG=ON",`
-                `".."`
-            `]`
-        `},`
-        `{`
-            `"label": "make",`
-            `"command": "make",`
-            `"args": [`
-                `"-j",`
-                `"4"`
-            `]`
-        `},`
-        `{`
-            `"label": "CMake Build",`
-            `"dependsOn": [`
-                `"cmake",`
-                `"make"`
-            `]`
-        `}`
-    `],`
-    `"version": "2.0.0"`
-`}`
+
+
 
 
 
 3.在工程目录的.vscode目录下新建launch.json
  将以下内容复制到新创建的tasks.json文件中(如果新创建的文件中有内容，就先全部删除掉)。
+
+
 `{
     // 使用 IntelliSense 了解相关属性。 
     // 悬停以查看现有属性的描述。
