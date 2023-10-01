@@ -72,9 +72,9 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
 }`
 
 注意:
-program：该选项指编译出来的可执行文件的路径,本文中路径为"${workspaceFolder}/**build_debug**/bin/observer",之所以于官方文档不同，是因为使用命令**bash build.sh**编译项目时，会生成debug版的miniob，源文件会存储在build_debug目录下。
-request:该选项用于指定调试器连接到正在运行的目标程序的方式。
- "request": "attach" 选项表示调试器将手动连接到正在运行的目标程序，而不是在启动时自动连接。这种方式适用于已经在运行的程序，或者需要手动触发调试器连接的情况。
+* program：该选项指编译出来的可执行文件的路径,本文中路径为"${workspaceFolder}/**build_debug**/bin/observer",之所以于官方文档不同，是因为使用命令**bash build.sh**编译项目时，会生成debug版的miniob，源文件会存储在build_debug目录下。
+* request:该选项用于指定调试器连接到正在运行的目标程序的方式。
+*  "request": "attach" 选项表示调试器将手动连接到正在运行的目标程序，而不是在启动时自动连接。这种方式适用于已经在运行的程序，或者需要手动触发调试器连接的情况。
 
 # 开始调试工作
  因为我们选择attach方式进行调试，所以要先编译miniob，并启动它
@@ -108,7 +108,7 @@ request:该选项用于指定调试器连接到正在运行的目标程序的方
 如何查看当前变量的值呢？
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/0b38d2a3-cf49-4c4d-a467-290d97768008)
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/278ad4bf-c36d-447d-9bee-1882fae784ee)
-#常用的gdb命令
+# 常用的gdb命令
 https://blog.csdn.net/Luckiers/article/details/124568399
 
 如何在vscode中使用这些命令呢?
@@ -120,12 +120,16 @@ https://blog.csdn.net/Luckiers/article/details/124568399
 如果代码中有空指针调用，则程序就会发生段错误挂掉。此时，系统会生成相应的core文件。core文件就是用来帮助我们找到是哪里发生了空指针调用的。
 首先，我们需要修改一些配置，使得发生段错误时，系统可以为我们生成core文件。
 使用vim命令，在家目录下的.bashrc文件中添加一条命令:`ulimit -c unlimited`
+
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/298c9933-7747-4e86-b07e-78c853fa94f9)
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/7fd31aa3-a936-4a1f-9d48-19898c277904)
-执行 `source .bashrc`命令使修改生效.
+执行 `source .bashrc`命令使修改生效。
+
+
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/0924ffdc-eb12-4dec-8060-d7dc4fe8340a)
 
-core文件位于build_debug目录下，要调试core文件，使用命令 `gdb bin/observer core`
+
+core文件位于build_debug目录下，要调试core文件，需要进入到该目录，使用命令 `gdb bin/observer core`
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/bcc14d40-00ad-4ff3-bb13-b81a1fa86950)
 这样我们就可以使用gdb命令来调试core文件了
 
