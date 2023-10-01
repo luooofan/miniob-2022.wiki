@@ -108,6 +108,13 @@ request:该选项用于指定调试器连接到正在运行的目标程序的方
 如何查看当前变量的值呢？
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/0b38d2a3-cf49-4c4d-a467-290d97768008)
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/278ad4bf-c36d-447d-9bee-1882fae784ee)
+#常用的gdb命令
+https://blog.csdn.net/Luckiers/article/details/124568399
+
+如何在vscode中使用这些命令呢?
+ 在debug console中,要在命令前添加 -exec
+ 如果我们要使用next命令，则需要在debug console 中输入-exec next
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/610fb7cf-6e68-4eaa-9fc4-8cb32d3a104a)
 
 # 调试core文件
 如果代码中有空指针调用，则程序就会发生段错误挂掉。此时，系统会生成相应的core文件。core文件就是用来帮助我们找到是哪里发生了空指针调用的。
