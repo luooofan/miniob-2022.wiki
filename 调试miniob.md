@@ -49,31 +49,6 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "(gdb) 启动",
-            "type": "cppdbg",
-            "request": "launch",
-            "program": "${workspaceFolder}/build_debug/bin/observer",
-            "args": ["-f", "../../etc/observer.ini"],
-            "stopAtEntry": false,
-            "cwd": "${fileDirname}",
-            "environment": [],
-            "externalConsole": false,
-            "MIMode": "gdb",
-            "setupCommands": [
-                {
-                    "description": "为 gdb 启用整齐打印",
-                    "text": "-enable-pretty-printing",
-                    "ignoreFailures": true
-                },
-                {
-                    "description":  "将反汇编风格设置为 Intel",
-                    "text": "-gdb-set disassembly-flavor intel",
-                    "ignoreFailures": true
-                }
-            ],
-            "preLaunchTask": "CMake Build"
-        },
-        {
             "name": "(gdb) attach",
             "type": "cppdbg",
             "request": "attach",
@@ -99,11 +74,56 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
 注意:
 program：该选项指编译出来的可执行文件的路径,本文中路径为"${workspaceFolder}/**build_debug**/bin/observer",之所以于官方文档不同，是因为使用命令**bash build.sh**编译项目时，会生成debug版的miniob，源文件会存储在build_debug目录下。
 request:该选项用于指定调试器连接到正在运行的目标程序的方式。
+ "request": "attach" 选项表示调试器将手动连接到正在运行的目标程序，而不是在启动时自动连接。这种方式适用于已经在运行的程序，或者需要手动触发调试器连接的情况。
 
-可以看到，在配置文件lauch.json中的configurations数组中，有两个元素，一个名为"name": "(gdb) 启动",另一个为"name": "(gdb) attach",在调试过程中，通常有两种方式可以连接调试器到目标程序：
-* "request": "launch"：这种方式是启动目标程序，并在启动时自动连接调试器。调试器会在目标程序启动后立即连接，并开始调试。
-* "request": "attach"：这种方式是在目标程序已经运行时手动连接调试器。调试器会等待目标程序启动，并在目标程序运行时手动连接到它。
-使用 "request": "attach" 时，你需要在调试配置中提供一些额外的信息，例如目标程序的进程 ID 或调试器连接的地址和端口号。这些信息可以通过调试配置中的 "processId"、"host" 和 "port" 字段来指定。
-总之，"request": "attach" 选项表示调试器将手动连接到正在运行的目标程序，而不是在启动时自动连接。这种方式适用于已经在运行的程序，或者需要手动触发调试器连接的情况。
+# 开始调试工作
+ 因为我们选择attach方式进行调试，所以要先编译miniob，并启动它
+ * 进入工程目录，执行 `bash build.sh`
+ * 上述build命令会生成build_debug目录,进入该目录，执行命令 `./bin/observer -f ../etc/observer.ini -p 6789`，这会以监听6789端口的方式启动服务端程序。
+ * 打开一个新的标签页,进入到build_debug,启动客户端程序:`./bin/obclient -p 6789`
+ 
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/895bbb60-ad49-47fd-b4aa-6164e1522720)
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/75e59a13-6684-4e42-89a8-1d8257e32cbe)
+此时，服务器启动成功。
+接下来我们调试一下`show tables;`这条sql。
+将桌面切换回vscode，点击左侧菜单栏的run and debug(图标为一只虫子)按钮。
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/a8ecbcfe-0422-439f-9424-a492b45d97f8)
+可以先将断点打在session_stage.cpp文件的135行处，如下图所示。
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/78ded198-3cca-4459-ac7d-0d2b08495b32)
+接着启动调试，按照下图所示。
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/01e45d04-9620-4a28-801d-939efa3738ef)
+点击箭头后会弹出一个窗口，在其中输入 observer，表示我们要attach到observer这个程序上。
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/ded42dc5-9c21-4f40-bcce-df6212e40bc6)
+之后，如果出现下图中框中的内容，则表示没有错误发生.
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/fbe09636-13de-4641-bf86-f7f2bbc043bd)
+接下来在客户端输入要调试的sql
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/2415af3c-2244-4baf-a935-c0289231b715)
+程序会命中之前打的断点
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/7f39ab80-dc9f-4220-b17a-2f00bb751f49)
+
+下图中是一些说明，大家可以试一试体会一下各个按钮的作用
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/3b559a4c-7bf1-4d88-a33c-fb07dcfba3d9)
+
+
+如何查看当前变量的值呢？
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/0b38d2a3-cf49-4c4d-a467-290d97768008)
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/278ad4bf-c36d-447d-9bee-1882fae784ee)
+
+# 调试core文件
+如果代码中有空指针调用，则程序就会发生段错误挂掉。此时，系统会生成相应的core文件。core文件就是用来帮助我们找到是哪里发生了空指针调用的。
+首先，我们需要修改一些配置，使得发生段错误时，系统可以为我们生成core文件。
+使用vim命令，在家目录下的.bashrc文件中添加一条命令:`ulimit -c unlimited`
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/298c9933-7747-4e86-b07e-78c853fa94f9)
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/7fd31aa3-a936-4a1f-9d48-19898c277904)
+执行 `source .bashrc`命令使修改生效.
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/0924ffdc-eb12-4dec-8060-d7dc4fe8340a)
+
+core文件位于build_debug目录下，要调试core文件，需要先启动observer进程，随后使用命令 `gdb bin/observer core`
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/bcc14d40-00ad-4ff3-bb13-b81a1fa86950)
+这样我们就可以使用gdb命令来调试core文件了
+
+
+
+
 
 
