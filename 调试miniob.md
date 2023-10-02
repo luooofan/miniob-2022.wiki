@@ -95,15 +95,16 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/75e59a13-6684-4e42-89a8-1d8257e32cbe)
 此时，服务器启动成功。
 接下来我们调试一下`show tables;`这条sql。
-将桌面切换回vscode，点击左侧菜单栏的run and debug(图标为一只虫子)按钮。
-![image](https://github.com/luooofan/miniob-2022/assets/53695503/a8ecbcfe-0422-439f-9424-a492b45d97f8)
-可以先将断点打在session_stage.cpp文件的135行处，如下图所示。
+将桌面切换回vscode，可以先将断点打在session_stage.cpp文件的135行处，如下图所示。
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/78ded198-3cca-4459-ac7d-0d2b08495b32)
+点击左侧菜单栏的run and debug(图标为一只虫子)按钮。
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/a8ecbcfe-0422-439f-9424-a492b45d97f8)
+
 接着启动调试，按照下图所示。
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/01e45d04-9620-4a28-801d-939efa3738ef)
 点击箭头后会弹出一个窗口，在其中输入 observer，表示我们要attach到observer这个程序上。
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/ded42dc5-9c21-4f40-bcce-df6212e40bc6)
-之后，如果出现下图中框中的内容，则表示没有错误发生.
+之后，如果出现下图中框中的内容，则表示一切顺利.
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/fbe09636-13de-4641-bf86-f7f2bbc043bd)
 接下来在客户端输入要调试的sql
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/2415af3c-2244-4baf-a935-c0289231b715)
