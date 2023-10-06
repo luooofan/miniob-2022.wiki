@@ -6,53 +6,17 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
 
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/4278cb55-01a6-4793-a55d-60e402638c41)
 
-# 创建task.json,launch.json文件
+# 创建launch.json文件
 
-1.用vscode打开miniob工作目录
-2.在工程目录的.vscode目录下新建tasks.json，鼠标右键.vscode目录，选择新建文件,命名为tasks.json
+1. 用vscode打开miniob工作目录
+2. 在工程目录的.vscode目录下新建tasks.json，鼠标右键.vscode目录，选择新建文件,命名为tasks.json
 
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/33345b93-944a-442e-aec7-b05c982f8f00)
 
-![image](https://github.com/luooofan/miniob-2022/assets/53695503/1a7ba3e3-d093-460a-8948-3b35514156b1)
-
-将以下内容复制到新创建的tasks.json文件中(如果新创建的文件中有内容，就先全部删除掉)。
-
-`{
-    "options": {
-        "cwd": "${workspaceFolder}/build"
-    },
-    "tasks": [
-        {
-            "label": "cmake",
-            "command": "cmake",
-            "args": [
-                "-DDEBUG=ON",
-                ".."
-            ]
-        },
-        {
-            "label": "make",
-            "command": "make",
-            "args": [
-                "-j",
-                "4"
-            ]
-        },
-        {
-            "label": "CMake Build",
-            "dependsOn": [
-                "cmake",
-                "make"
-            ]
-        }
-    ],
-    "version": "2.0.0"
-}`
-
-3.在工程目录的.vscode目录下新建launch.json
  将以下内容复制到新创建的tasks.json文件中(如果新创建的文件中有内容，就先全部删除掉)。
 
-`{
+```
+{
     // 使用 IntelliSense 了解相关属性。 
     // 悬停以查看现有属性的描述。
     // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
@@ -79,7 +43,8 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
             ]
         }
     ]
-}`
+}
+```
 
 注意:
 * program：该选项指编译出来的可执行文件的路径,本文中路径为"${workspaceFolder}/**build_debug**/bin/observer",之所以于官方文档不同，是因为使用命令**bash build.sh**编译项目时，会生成debug版的miniob，源文件会存储在build_debug目录下。
@@ -159,7 +124,8 @@ https://blog.csdn.net/Luckiers/article/details/124568399
 
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/298c9933-7747-4e86-b07e-78c853fa94f9)
 
-![image](https://github.com/luooofan/miniob-2022/assets/53695503/7fd31aa3-a936-4a1f-9d48-19898c277904)
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/9ce8d125-3cad-41f0-b443-f4dc4abc8669)
+
 
 执行 `source .bashrc`命令使修改生效。
 
@@ -171,9 +137,8 @@ core文件位于build_debug目录下，要调试core文件，需要进入到该�
 
 ![image](https://github.com/luooofan/miniob-2022/assets/53695503/bcc14d40-00ad-4ff3-bb13-b81a1fa86950)
 
-这样我们就可以使用gdb命令来调试core文件了
-
-
+这样我们就可以使用gdb命令来调试core文件了。
+可以输入 `bt` 命令，查看当前当前的调用堆栈，位于调用堆栈最上方的函数，即是发生段错误的位置。
 
 
 
