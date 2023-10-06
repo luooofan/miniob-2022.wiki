@@ -1,5 +1,8 @@
 # miniob官方给出了关于调试的文档,可以先浏览一下
 https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
+# 在WSL中安装c++插件
+![image](https://github.com/luooofan/miniob-2022/assets/53695503/4278cb55-01a6-4793-a55d-60e402638c41)
+
 # 创建task.json,launch.json文件
 1.用vscode打开miniob工作目录
 2.在工程目录的.vscode目录下新建tasks.json
