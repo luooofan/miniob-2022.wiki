@@ -109,6 +109,7 @@ https://oceanbase.github.io/miniob/dev-env/how_to_dev_miniob_by_vscode.html
 https://blog.csdn.net/Luckiers/article/details/124568399
 
 如何在vscode中使用这些命令呢?
+
  在debug console中,要在命令前添加 -exec
  如果我们要使用next命令，则需要在debug console 中输入-exec next
 
